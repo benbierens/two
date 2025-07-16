@@ -1,25 +1,16 @@
 {
-  "name": "two-smart-contract",
+  "name": "smartcontract",
   "version": "1.0.0",
-  "description": "A simple smart contract project using Truffle.",
-  "main": "scripts/deploy.js",
+  "description": "A Hardhat project",
+  "main": "index.js",
   "scripts": {
-    "test": "truffle test",
-    "deploy": "truffle migrate"
+    "test": "npx hardhat test"
   },
-  "dependencies": {
-    "truffle": "^5.4.0",
-    "openzeppelin-solidity": "^2.5.0"
-  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "devDependencies": {
-    "chai": "^4.3.4",
-    "mocha": "^8.4.0"
-  },
-  "keywords": [
-    "smart-contract",
-    "truffle",
-    "blockchain"
-  ],
-  "author": "ThatBen",
-  "license": "MIT"
+    "hardhat": "^2.22.0",
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0"
+  }
 }
