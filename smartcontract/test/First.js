@@ -1,7 +1,7 @@
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
-describe("AlwaysTwo", function () {
+describe("AlwaysTwo - First", function () {
   let alwaysTwo;
   let owner;
   const initialAmount = ethers.parseEther("1");
@@ -27,15 +27,6 @@ describe("AlwaysTwo", function () {
   it("has correct initial first state", async function () {
     const [owner] = await ethers.getSigners();
     const result = await alwaysTwo.getFirstState();
-    expect(result[0]).to.equal(owner.address); 
-    expect(result[1]).to.equal(initialAmount); 
-    expect(result[2]).to.equal(initialName);   
-    expect(result[3]).to.equal(initialMessage);
-  });
-
-  it("has correct initial second state", async function () {
-    const [owner] = await ethers.getSigners();
-    const result = await alwaysTwo.getSecondState();
     expect(result[0]).to.equal(owner.address); 
     expect(result[1]).to.equal(initialAmount); 
     expect(result[2]).to.equal(initialName);   

@@ -48,6 +48,26 @@ contract AlwaysTwo {
         emit FirstChanged(first.amount, first.owner, first.name, first.message);
     }
     
+    function takeSecond(string memory newName, string memory newMessage) external payable {
+        require(bytes(newName).length <= 24, "newName too long");
+        require(bytes(newMessage).length <= 256, "newMessage too long");
+        uint256 newAmount = (second.amount * 110) / 100;
+        uint256 payout = (second.amount * 108) / 100;
+        uint256 tip = (second.amount * 2) / 100;
+        require(msg.value == newAmount, "Incorrect ETH amount sent");
+
+        second.name = newName;
+        second.message = newMessage;
+        second.amount = newAmount;
+
+        second.owner.transfer(payout);
+        recoop.transfer(tip);
+
+        second.owner = payable(msg.sender);
+
+        emit SecondChanged(second.amount, second.owner, second.name, second.message);
+    }
+    
     function getFirstState() external view returns (
         address owner,
         uint256 amount,
