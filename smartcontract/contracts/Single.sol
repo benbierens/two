@@ -19,6 +19,8 @@ contract Single {
     }
 
     function requireExactAmount(string memory newName, string memory newMessage) external payable {
+        require(bytes(newName).length <= 24, "newName too long");
+        require(bytes(newMessage).length <= 256, "newMessage too long");
         uint256 newAmount = (amount * 12) / 10;
         require(msg.value == newAmount, "Incorrect ETH amount sent");
 
@@ -33,5 +35,23 @@ contract Single {
         recoop.transfer(tip);
 
         owner = payable(msg.sender);
+
+        emit Changed(amount, owner, name, message);
+    }
+
+    function getAmount() external view returns (uint256) {
+        return amount;
+    }
+
+    function getName() external view returns (string memory) {
+        return name;
+    }
+
+    function getMessage() external view returns (string memory) {
+        return message;
+    }
+
+    function getOwner() external view returns (address) {
+        return owner;
     }
 }
