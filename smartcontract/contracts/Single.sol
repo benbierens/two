@@ -31,16 +31,15 @@ contract AlwaysTwo {
     function takeFirst(string memory newName, string memory newMessage) external payable {
         require(bytes(newName).length <= 24, "newName too long");
         require(bytes(newMessage).length <= 256, "newMessage too long");
-        uint256 newAmount = (first.amount * 12) / 10;
+        uint256 newAmount = (first.amount * 120) / 100;
+        uint256 payout = (first.amount * 118) / 100;
+        uint256 tip = (first.amount * 2) / 100;
         require(msg.value == newAmount, "Incorrect ETH amount sent");
 
         first.name = newName;
         first.message = newMessage;
         first.amount = newAmount;
 
-        uint256 payout = (first.amount * 118) / 100;
-        uint256 tip = (first.amount * 2) / 100;
-        
         first.owner.transfer(payout);
         recoop.transfer(tip);
 

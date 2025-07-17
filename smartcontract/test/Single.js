@@ -24,7 +24,7 @@ describe("AlwaysTwo", function () {
     await alwaysTwo.waitForDeployment();
   });
 
-  it("Should have correct initial first state", async function () {
+  it("has correct initial first state", async function () {
     const [owner] = await ethers.getSigners();
     const result = await alwaysTwo.getFirstState();
     expect(result[0]).to.equal(owner.address); 
@@ -33,7 +33,7 @@ describe("AlwaysTwo", function () {
     expect(result[3]).to.equal(initialMessage);
   });
 
-  it("Should have correct initial second state", async function () {
+  it("has correct initial second state", async function () {
     const [owner] = await ethers.getSigners();
     const result = await alwaysTwo.getSecondState();
     expect(result[0]).to.equal(owner.address); 
@@ -42,7 +42,7 @@ describe("AlwaysTwo", function () {
     expect(result[3]).to.equal(initialMessage);
   });
 
-  it("Should call takeFirst and update state", async function () {
+  it("calls takeFirst and update state", async function () {
     const [owner, addr1] = await ethers.getSigners();
 
     await alwaysTwo.connect(addr1).takeFirst(
@@ -58,7 +58,7 @@ describe("AlwaysTwo", function () {
     expect(result[3]).to.equal(newMessage);
   });
 
-  it("Should emit FirstChanged event with correct values when takeFirst is called", async function () {
+  it("emits FirstChanged event with correct values when takeFirst is called", async function () {
     const [owner, addr1] = await ethers.getSigners();
 
     await expect(
@@ -77,10 +77,9 @@ describe("AlwaysTwo", function () {
       );
   });
 
-  it("Should transfer correct payout to old owner when takeFirst is called", async function () {
+  it("transfers correct payout plus tip to initial owner when takeFirst is called", async function () {
     const [owner, addr1] = await ethers.getSigners();
-    const payout = (newAmount * 118n) / 100n;
-
+    const payout = (initialAmount * 120n) / 100n;
     const initialBalance = await ethers.provider.getBalance(owner.address);
 
     const tx = await alwaysTwo.connect(addr1).takeFirst(
@@ -89,26 +88,61 @@ describe("AlwaysTwo", function () {
       { value: newAmount }
     );
     const receipt = await tx.wait();
-
     const finalBalance = await ethers.provider.getBalance(owner.address);
 
     expect(finalBalance - initialBalance).to.equal(payout);
   });
 
-  it("Should transfer correct tip to recoop when takeFirst is called", async function () {
-    const [owner, addr1] = await ethers.getSigners();
-    const tip = (newAmount * 2n) / 100n;
+  describe("after first take", () => {
+    var recoop = null;
+    var currentOwner = null;
+    var nextOwner = null;
+    const nextAmount = (newAmount * 120n)/ 100n;
+    const nextName = "nextName";
+    const nextMessage = "nextMsg";
 
-    const initialRecoopBalance = await ethers.provider.getBalance(owner.address);
+    beforeEach(async function () {
+      const [owner, addr1, addr2] = await ethers.getSigners();
+      recoop = owner;
+      currentOwner = addr1;
+      nextOwner = addr2;
 
-    await alwaysTwo.connect(addr1).takeFirst(
-      newName,
-      newMessage,
-      { value: newAmount }
-    );
+      const tx = await alwaysTwo.connect(addr1).takeFirst(
+        newName,
+        newMessage,
+        { value: newAmount }
+      );
+      await tx.wait();
+    });
 
-    const finalRecoopBalance = await ethers.provider.getBalance(owner.address);
+    it("transfers correct payout to new owner when takeFirst is called", async function () {
+      const expectedPayout = (newAmount * 118n) / 100n;
+      const initialBalance = await ethers.provider.getBalance(currentOwner);
 
-    expect(finalRecoopBalance - initialRecoopBalance).to.equal(tip);
+      const tx = await alwaysTwo.connect(nextOwner).takeFirst(
+        nextName,
+        nextMessage,
+        { value: nextAmount }
+      );
+      await tx.wait();
+      const finalBalance = await ethers.provider.getBalance(currentOwner);
+
+      expect(finalBalance - initialBalance).to.equal(expectedPayout);
+    });
+    
+    it("transfers correct tip to the recoop address when takeFirst is called", async function () {
+      const expectedTip = (newAmount * 2n) / 100n;
+      const initialBalance = await ethers.provider.getBalance(recoop);
+
+      const tx = await alwaysTwo.connect(nextOwner).takeFirst(
+        nextName,
+        nextMessage,
+        { value: nextAmount }
+      );
+      await tx.wait();
+      const finalBalance = await ethers.provider.getBalance(recoop);
+
+      expect(finalBalance - initialBalance).to.equal(expectedTip);
+    });
   });
 });
