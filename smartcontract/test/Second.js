@@ -106,6 +106,16 @@ describe("AlwaysTwo - Second", function () {
       await tx.wait();
     });
 
+    it("cannot takeSecond when already owner", async function() {
+      await expect(
+        alwaysTwo.connect(currentOwner).takeSecond(
+          nextName,
+          nextMessage,
+          { value: nextAmount }
+        )
+      ).to.be.revertedWith("Second owner cannot call takeSecond");
+    });
+
     it("transfers correct payout to new owner when takeSecond is called", async function () {
       const expectedPayout = (newAmount * 108n) / 100n;
       const initialBalance = await ethers.provider.getBalance(currentOwner);
