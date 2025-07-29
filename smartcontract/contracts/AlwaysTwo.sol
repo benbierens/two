@@ -28,7 +28,7 @@ contract AlwaysTwo {
         second.message = initialMessage;
     }
 
-    function takeFirst(string memory newName, string memory newMessage) external payable {
+    function takeFirst(string calldata newName, string calldata newMessage) external payable {
         require(msg.sender != first.owner, "First owner cannot call takeFirst");
         require(msg.sender != second.owner, "Second owner cannot call takeFirst");
         require(bytes(newName).length <= 24, "newName too long");
@@ -50,7 +50,7 @@ contract AlwaysTwo {
         emit FirstChanged(first.amount, first.owner, first.name, first.message);
     }
     
-    function takeSecond(string memory newName, string memory newMessage) external payable {
+    function takeSecond(string calldata newName, string calldata newMessage) external payable {
         require(msg.sender != first.owner, "First owner cannot call takeSecond");
         require(msg.sender != second.owner, "Second owner cannot call takeSecond");
         require(bytes(newName).length <= 24, "newName too long");
