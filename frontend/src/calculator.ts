@@ -31,8 +31,8 @@ export const secondCalculator: AmountCalculator = {
     getAmounts(state: StateStruct): Amounts {
         if (!state) return zeroAmounts;
         return {
-            weiCost: (state.amount * 120n) / 100n,
-            weiPayout: (state.amount * 118n) / 100n,
+            weiCost: (state.amount * 110n) / 100n,
+            weiPayout: (state.amount * 108n) / 100n,
             weiRecoop: (state.amount * 2n) / 100n
         }
     }

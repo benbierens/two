@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './App.css';
 import LiveSeat from './LiveSeat.tsx';
 import { firstCalculator, secondCalculator } from './calculator.ts';
+import { ethers } from 'ethers';
 
 const rpcUrl = 'http://localhost:3000/rpc';
 const contractAddress = "0xF9EF674780e21B74DE3141f41d751bc6c1507FA5";
@@ -25,12 +26,47 @@ function App() {
     }
   };
 
-  const takeFirst = (data) => {
-    console.log("first: " + data.name + data.dialog + data.newAmount);
+  const getProvider = () =>{
+      if (rpcUrl) {
+        return new ethers.JsonRpcProvider(rpcUrl);
+      } else if ((window as any).ethereum) {
+        return new ethers.BrowserProvider((window as any).ethereum);
+      } else {
+        setError("No provider");
+        throw new Error("No provider");
+      }
   }
 
-  const takeSecond = (data) => {
-    console.log("second: " + data.name + data.dialog + data.newAmount);
+  const takeFirst = async (data) => {
+    try {
+      const provider = getProvider();
+      const signer = await provider.getSigner("0x10420A3dE36231E12eb601F45b4004311372dcEa");
+      const contract = new ethers.Contract(contractAddress, abi, signer);
+      const tx = await contract.takeFirst(data.name, data.dialog, {
+        value: data.newAmount
+      });
+      await tx.wait();
+      console.log('Transaction successful:', tx.hash);
+    } catch (err: any) {
+      setError(err.message || 'Transaction failed');
+      console.error(err);
+    }
+  }
+
+  const takeSecond = async (data) => {
+    try {
+      const provider = getProvider();
+      const signer = await provider.getSigner("0x10420A3dE36231E12eb601F45b4004311372dcEa");
+      const contract = new ethers.Contract(contractAddress, abi, signer);
+      const tx = await contract.takeSecond(data.name, data.dialog, {
+        value: data.newAmount
+      });
+      await tx.wait();
+      console.log('Transaction successful:', tx.hash);
+    } catch (err: any) {
+      setError(err.message || 'Transaction failed');
+      console.error(err);
+    }
   }
 
   return (
