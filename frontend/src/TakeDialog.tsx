@@ -147,6 +147,7 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
               placeholder="Your name"
               value={name}
               onChange={e => setName(e.target.value)}
+              maxLength={24}
               required
             />
             <textarea
@@ -154,6 +155,7 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
               placeholder="Your message"
               value={dialog}
               onChange={e => setDialog(e.target.value)}
+              maxLength={256}
               required
             />
             <h3 style={subheaderStyle}>Transaction</h3>

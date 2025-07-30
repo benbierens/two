@@ -3,6 +3,7 @@ import './App.css';
 import LiveSeat from './LiveSeat.tsx';
 import { firstCalculator, secondCalculator } from './calculator.ts';
 import { ethers } from 'ethers';
+import ExplainDialog from './ExplainDialog.tsx';
 
 const rpcUrl = 'http://localhost:3000/rpc';
 const contractAddress = "0xF9EF674780e21B74DE3141f41d751bc6c1507FA5";
@@ -84,6 +85,8 @@ function App() {
             onSubmit={takeSecond}
             calculator={secondCalculator}
           />
+          <br/>
+          <ExplainDialog />
         </div>
       </header>
       
