@@ -9,22 +9,7 @@ const contractAddress = "0xF9EF674780e21B74DE3141f41d751bc6c1507FA5";
 const abi = [{  "inputs": [{  "internalType": "address",  "name": "initialOwner",  "type": "address"},{  "internalType": "uint256",  "name": "initialAmount",  "type": "uint256"},{  "internalType": "string",  "name": "initialName",  "type": "string"},{  "internalType": "string",  "name": "initialMessage",  "type": "string"}  ],  "stateMutability": "payable",  "type": "constructor"},{  "anonymous": false,  "inputs": [{  "indexed": false,  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "indexed": false,  "internalType": "address",  "name": "newOwner",  "type": "address"},{  "indexed": false,  "internalType": "string",  "name": "name",  "type": "string"},{  "indexed": false,  "internalType": "string",  "name": "msg",  "type": "string"}  ],  "name": "FirstChanged",  "type": "event"},{  "anonymous": false,  "inputs": [{  "indexed": false,  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "indexed": false,  "internalType": "address",  "name": "newOwner",  "type": "address"},{  "indexed": false,  "internalType": "string",  "name": "name",  "type": "string"},{  "indexed": false,  "internalType": "string",  "name": "msg",  "type": "string"}  ],  "name": "SecondChanged",  "type": "event"},{  "inputs": [],  "name": "first",  "outputs": [{  "internalType": "address payable",  "name": "owner",  "type": "address"},{  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "internalType": "string",  "name": "name",  "type": "string"},{  "internalType": "string",  "name": "message",  "type": "string"}  ],  "stateMutability": "view",  "type": "function"},{  "inputs": [],  "name": "getFirstState",  "outputs": [{  "internalType": "address",  "name": "owner",  "type": "address"},{  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "internalType": "string",  "name": "name",  "type": "string"},{  "internalType": "string",  "name": "message",  "type": "string"}  ],  "stateMutability": "view",  "type": "function"},{  "inputs": [],  "name": "getSecondState",  "outputs": [{  "internalType": "address",  "name": "owner",  "type": "address"},{  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "internalType": "string",  "name": "name",  "type": "string"},{  "internalType": "string",  "name": "message",  "type": "string"}  ],  "stateMutability": "view",  "type": "function"},{  "inputs": [],  "name": "recoop",  "outputs": [{  "internalType": "address payable",  "name": "",  "type": "address"}  ],  "stateMutability": "view",  "type": "function"},{  "inputs": [],  "name": "second",  "outputs": [{  "internalType": "address payable",  "name": "owner",  "type": "address"},{  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "internalType": "string",  "name": "name",  "type": "string"},{  "internalType": "string",  "name": "message",  "type": "string"}  ],  "stateMutability": "view",  "type": "function"},{  "inputs": [{  "internalType": "string",  "name": "newName",  "type": "string"},{  "internalType": "string",  "name": "newMessage",  "type": "string"}  ],  "name": "takeFirst",  "outputs": [],  "stateMutability": "payable",  "type": "function"},{  "inputs": [{  "internalType": "string",  "name": "newName",  "type": "string"},{  "internalType": "string",  "name": "newMessage",  "type": "string"}  ],  "name": "takeSecond",  "outputs": [],  "stateMutability": "payable",  "type": "function"}  ];
 
 function App() {
-  const [account, setAccount] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  const connectWallet = async () => {
-    setError(null);
-    if ((window as any).ethereum) {
-      try {
-        const accounts = await (window as any).ethereum.request({ method: 'eth_requestAccounts' });
-        setAccount(accounts[0]);
-      } catch (err: any) {
-        setError(err.message || 'Failed to connect');
-      }
-    } else {
-      setError('MetaMask is not installed');
-    }
-  };
 
   const getProvider = () =>{
       if (rpcUrl) {
@@ -69,29 +54,13 @@ function App() {
     }
   }
 
+  const clearError = () => {
+    setError(null);
+  }
+
   return (
     <div className="App">
       <header className="App-header" style={{ position: 'relative', minHeight: '100vh' }}>
-        <button
-          onClick={connectWallet}
-          style={{
-            position: 'absolute',
-            top: 16,
-            right: 16,
-            padding: '6px 12px',
-            fontSize: '12px',
-            borderRadius: '4px',
-            background: '#282c34',
-            color: '#fff',
-            border: '1px solid #61dafb',
-            cursor: 'pointer',
-            zIndex: 10
-          }}
-        >
-          {account ? 'Wallet Connected' : 'Connect Wallet'}
-        </button>
-        {account && <div style={{ marginTop: 60 }}>Connected: <code>{account}</code></div>}
-        {error && <div style={{ color: 'red', marginTop: 8 }}>{error}</div>}
         <div style={{ marginTop: 80 }}>
           <LiveSeat
             icon={<span role="img" aria-label="user">🧑‍💻</span>}
@@ -117,6 +86,55 @@ function App() {
           />
         </div>
       </header>
+      
+      {/* Error Modal */}
+      {error && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          background: 'rgba(0,0,0,0.7)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1000,
+        }}>
+          <div style={{
+            background: '#222',
+            borderRadius: 4,
+            padding: 16,
+            minWidth: 320,
+            maxWidth: 600,
+            color: '#fff',
+            boxShadow: '0 4px 32px rgba(0,0,0,0.2)',
+            position: 'relative',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 20,
+          }}>
+            <h2 style={{ margin: 0, color: '#ff6b6b' }}>Error</h2>
+            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.5, wordBreak: 'break-word' }}>{error}</p>
+            <button
+              onClick={clearError}
+              style={{
+                padding: '12px 24px',
+                borderRadius: 6,
+                border: 'none',
+                background: '#61dafb',
+                color: '#222',
+                fontWeight: 500,
+                fontSize: 14,
+                cursor: 'pointer',
+                alignSelf: 'flex-end',
+              }}
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
