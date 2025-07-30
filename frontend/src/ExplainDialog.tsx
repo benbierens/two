@@ -79,8 +79,12 @@ const ExplainDialog: React.FC = () => {
                 <li>You receive 0.0118 ETH. The dev team receives the other 0.0002 ETH.</li>
               </ul>
               The same is true for the Apprentice seat, except it increases by +10% instead of +20%.
+              <h2>Icons</h2>
+              If you buy a seat and end your message with an IPFS CID that resolves to an image,<br/>
+              then that image will be displayed as the icon for your seat. Example:<br/>
+              "This is how you add an icon to your seat./ipfs://QmQqzMTavQgT4f4T5v6PWBp7XNKtoPmC9jvn12WPT3gkSE"<br/>
+              The text "/ipfs://" and everything after it will be excluded from the displayed text.
             </div>
-            
             <button style={buttonStyle} type="button" onClick={() => setOpen(false)}
               aria-label="Cancel">
               Close
