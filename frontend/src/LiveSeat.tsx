@@ -1,6 +1,8 @@
 import React from 'react';
 import Seat from './Seat.tsx';
 import withLiveState, { StateStruct } from './withLiveState.tsx';
+import TakeDialog from './TakeDialog.tsx';
+import { AmountCalculator } from './calculator.ts';
 
 interface LiveSeatProps {
   icon: any;
@@ -8,17 +10,28 @@ interface LiveSeatProps {
   abi: any;
   eventName: string;
   viewFunction: string;
-  rpcUrl?: string;
+  titleName: string;
+  rpcUrl: string;
+  onSubmit: (data: { name: string; dialog: string }) => void;
+  calculator: AmountCalculator;
 }
 
 function LiveSeatBase(props: LiveSeatProps & { liveState?: StateStruct | null }) {
   const { icon, liveState } = props;
   return (
+    <>
     <Seat
       icon={icon}
-      name={liveState?.name || ''}
+      name={props.titleName + " " + (liveState?.name || '')}
       dialog={liveState?.message || ''}
     />
+    <TakeDialog 
+      titleName={props.titleName}
+      onSubmit={props.onSubmit}
+      currentState={liveState}
+      calculator={props.calculator}
+    />
+    </>
   );
 }
 

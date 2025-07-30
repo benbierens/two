@@ -12,4 +12,15 @@ module.exports = function(app) {
       ws: true,
     })
   );
-}; 
+  app.use(
+    '/ws',
+    createProxyMiddleware({
+      target: 'ws://localhost:8554',
+      changeOrigin: true,
+      ws: true,
+      pathRewrite: {
+        '^/ws': '',
+      },
+    })
+  );
+};

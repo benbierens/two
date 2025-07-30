@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './App.css';
 import LiveSeat from './LiveSeat.tsx';
+import { firstCalculator, secondCalculator } from './calculator.ts';
 
 const rpcUrl = 'http://localhost:3000/rpc';
 const contractAddress = "0xF9EF674780e21B74DE3141f41d751bc6c1507FA5";
@@ -23,6 +24,14 @@ function App() {
       setError('MetaMask is not installed');
     }
   };
+
+  const takeFirst = (data) => {
+    console.log("first: " + data.name + data.dialog);
+  }
+
+  const takeSecond = (data) => {
+    console.log("second: " + data.name + data.dialog);
+  }
 
   return (
     <div className="App">
@@ -55,6 +64,9 @@ function App() {
             eventName="FirstChanged" // dummy value
             viewFunction="getFirstState" // dummy value
             rpcUrl={rpcUrl}
+            titleName="Master"
+            onSubmit={takeFirst}
+            calculator={firstCalculator}
           />
           <LiveSeat
             icon={<span role="img" aria-label="robot">🤖</span>}
@@ -63,6 +75,9 @@ function App() {
             eventName="SecondChanged" // dummy value
             viewFunction="getSecondState" // dummy value
             rpcUrl={rpcUrl}
+            titleName="Apprentice"
+            onSubmit={takeSecond}
+            calculator={secondCalculator}
           />
         </div>
       </header>
