@@ -21,24 +21,13 @@ const dialogStyle: React.CSSProperties = {
   borderRadius: 16,
   padding: 32,
   minWidth: 320,
-  maxWidth: 400,
+  maxWidth: 800,
   color: '#fff',
   boxShadow: '0 4px 32px rgba(0,0,0,0.2)',
   position: 'relative',
   display: 'flex',
   flexDirection: 'column',
   gap: 10,
-};
-
-const closeopenButtonStyle: React.CSSProperties = {
-  position: 'absolute',
-  top: 16,
-  right: 16,
-  background: 'transparent',
-  border: 'none',
-  color: '#fff',
-  fontSize: 24,
-  cursor: 'pointer',
 };
 
 const inputStyle: React.CSSProperties = {
@@ -93,20 +82,21 @@ const infoLineStyle: React.CSSProperties = {
 
 interface TakeDialogProps {
   titleName?: string;
-  onSubmit?: (data: { name: string; dialog: string }) => void;
+  onSubmit?: (data: { name: string; dialog: string, newAmount: bigint }) => void;
   currentState: StateStruct;
   calculator: AmountCalculator;
 }
 
-const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentState, calculator }) => {
+const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentState, calculator }: TakeDialogProps) => {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
   const [dialog, setDialog] = useState('');
+  const [newAmount, setNewAmount] = useState(0n);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (onSubmit) {
-      onSubmit({ name, dialog });
+      onSubmit({ name, dialog, newAmount });
     } else {
       console.log({ name, dialog });
     }
@@ -117,11 +107,26 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
 
   const amounts = React.useMemo(
     () => {
+      if (!currentState) return {
+        cost: "[-]",
+        payout: "[-]",
+        recoop: "[-]",
+        payoutPercent: 0.0,
+        payoutTotal: "[-]",
+        recoopPercent: 0.0
+      };
       const a = calculator.getAmounts(currentState);
+      setNewAmount(a.weiCost);
+      const cost = Number(a.weiCost);
+      const payout = Number(a.weiPayout);
+      const recoop = Number(a.weiRecoop);
       return {
         cost: EthFormat(a.weiCost),
         payout: EthFormat(a.weiPayout),
         recoop: EthFormat(a.weiRecoop),
+        payoutPercent: 100.0 * (payout / cost),
+        payoutTotal: EthFormat(a.weiPayout - currentState.amount),
+        recoopPercent: 100.0 * (recoop / cost),
       }
     },
     [calculator, currentState]
@@ -154,8 +159,9 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
             <h3 style={subheaderStyle}>Transaction</h3>
             <div style={infoLineStyle}>You pay {amounts.cost}</div>
             <div style={infoLineStyle}>You become the new {titleName}</div>
-            <div style={infoLineStyle}>The previous {titleName} receives {amounts.payout}</div>
-            <div style={infoLineStyle}>The dev team receives {amounts.recoop}</div>
+            <div style={infoLineStyle}>The previous {titleName} receives {amounts.payout} ({amounts.payoutPercent} %)</div>
+            <div style={infoLineStyle}>That is {amounts.payoutTotal} more than what they paid to become the {titleName}</div>
+            <div style={infoLineStyle}>The dev team receives {amounts.recoop} ({amounts.recoopPercent} %)</div>
 
             <button type="button" onClick={() => setOpen(false)}
               aria-label="Cancel" style={actionButtonStyle}>

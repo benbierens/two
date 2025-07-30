@@ -26,11 +26,11 @@ function App() {
   };
 
   const takeFirst = (data) => {
-    console.log("first: " + data.name + data.dialog);
+    console.log("first: " + data.name + data.dialog + data.newAmount);
   }
 
   const takeSecond = (data) => {
-    console.log("second: " + data.name + data.dialog);
+    console.log("second: " + data.name + data.dialog + data.newAmount);
   }
 
   return (
