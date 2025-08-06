@@ -56,7 +56,7 @@ const ExplainDialog: React.FC = () => {
   return (
     <>
       <button style={buttonStyle} onClick={() => setOpen(true)}>
-        Explain
+        How it works
       </button>
       {open && (
         <div style={modalStyle}>
