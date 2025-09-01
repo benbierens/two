@@ -45,7 +45,7 @@ function Seat({ icon, name, dialog }: SeatProps) {
         <span style={{ display: ipfsImageUrl ? 'none' : 'block' }}>{icon}</span>
       </div>
       <div style={{ flex: 1 }}>
-        <div style={{ fontWeight: 600, fontSize: 18, marginBottom: 4 }}>{name}</div>
+        <div style={{ fontWeight: 600, fontSize: 18, marginBottom: 4, wordBreak: 'break-all' }}>{name}</div>
         <div style={{ color: '#DDD', fontSize: 17, wordBreak: 'break-word' }}>{displayDialog}</div>
       </div>
     </div>

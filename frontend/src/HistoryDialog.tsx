@@ -3,33 +3,7 @@ import { LiveSeatProps } from './LiveSeat';
 import withEventHistory from './withEventHistory.tsx';
 import Seat from './Seat.tsx';
 import { SeatButtonStyle } from './SeatButtonStyle.ts';
-
-const dialogStyle: React.CSSProperties = {
-  background: '#222',
-  borderRadius: 4,
-  padding: 24,
-  minWidth: 320,
-  maxWidth: 1400,
-  color: '#fff',
-  boxShadow: '0 4px 32px rgba(0,0,0,0.2)',
-  position: 'relative',
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 20,
-};
-
-const overlayStyle: React.CSSProperties = {
-  position: 'fixed',
-  top: 0,
-  left: 0,
-  width: '100vw',
-  height: '100vh',
-  background: 'rgba(0,0,0,0.7)',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  zIndex: 1000,
-};
+import { dialogStyle, overlayStyle } from './DialogStyle.ts';
 
 function HistoryDialogBase(props: LiveSeatProps & { eventHistory?: any }) {
   const { eventHistory, titleName } = props;
@@ -47,7 +21,7 @@ function HistoryDialogBase(props: LiveSeatProps & { eventHistory?: any }) {
         <div style={overlayStyle}>
           <div style={dialogStyle}>
             <h2 style={{ margin: 0 }}>History of the {titleName}</h2>
-            <div style={{ maxHeight: 300, overflowY: 'auto' }}>
+            <div style={{ maxHeight: '80vh', overflowY: 'auto' }}>
               {eventHistory?.loading && <div>Loading...</div>}
               {eventHistory?.error && <div style={{ color: '#ff6b6b' }}>{eventHistory.error}</div>}
               {eventHistory?.events?.length === 0 && !eventHistory?.loading && <div>No history found.</div>}
