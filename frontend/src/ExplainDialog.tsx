@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AmountCalculator } from './calculator';
 import { StateStruct } from './withLiveState';
 import { EthFormat } from './eth.ts';
+import { SeatButtonStyle } from './SeatButtonStyle.ts';
 
 const modalStyle: React.CSSProperties = {
   position: 'fixed',
@@ -30,19 +31,6 @@ const dialogStyle: React.CSSProperties = {
   gap: 10,
 };
 
-const buttonStyle: React.CSSProperties = {
-  padding: '12px 24px',
-  borderRadius: 3,
-  border: 'none',
-  background: '#61dafb',
-  color: '#222',
-  fontWeight: 400,
-  fontSize: 14,
-  cursor: 'pointer',
-  marginTop: 12,
-  marginBottom: 24,
-};
-
 const infoLineStyle: React.CSSProperties = {
   color: '#AAA',
   fontSize: 15,
@@ -55,7 +43,7 @@ const ExplainDialog: React.FC = () => {
 
   return (
     <>
-      <button style={buttonStyle} onClick={() => setOpen(true)}>
+      <button style={SeatButtonStyle} onClick={() => setOpen(true)}>
         How it works
       </button>
       {open && (
@@ -71,7 +59,7 @@ const ExplainDialog: React.FC = () => {
               When you own a seat and someone else purchases it, you will receive most of the eth<br/>
               they used to buy it. This is guaranteed to be more than what you have paid for it<br/>
               previously. A small percentage is reserved for the project team to recoop the<br/>
-              costs of hosting and development.
+              costs of hosting, development, and possibly future projects.
               <h2>Example</h2>
               <ul>
                 <li>You have purchased the Master seat for 0.01 ETH.</li>
@@ -85,7 +73,7 @@ const ExplainDialog: React.FC = () => {
               "This is how you add an icon to your seat./ipfs://QmQqzMTavQgT4f4T5v6PWBp7XNKtoPmC9jvn12WPT3gkSE"<br/>
               The text "/ipfs://" and everything after it will be excluded from the displayed text.
             </div>
-            <button style={buttonStyle} type="button" onClick={() => setOpen(false)}
+            <button style={SeatButtonStyle} type="button" onClick={() => setOpen(false)}
               aria-label="Cancel">
               Close
             </button>

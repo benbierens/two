@@ -14,30 +14,37 @@ export interface LiveSeatProps {
   calculator: AmountCalculator;
 }
 
+const LiveSeatStyle: React.CSSProperties = {
+  padding: '20px',
+  background: '#111',
+  color: '#fff',
+  margin: '20px'
+};
+
 function LiveSeatBase(props: LiveSeatProps & { liveState?: StateStruct | null }) {
   const { icon, liveState } = props;
   return (
-    <>
-    <Seat
-      icon={icon}
-      name={props.titleName + " " + (liveState?.name || '')}
-      dialog={liveState?.message || ''}
-    />
-    <HistoryDialog
-      icon={icon}
-      eventName={props.eventName}
-      viewFunction={props.viewFunction}
-      titleName={props.titleName}
-      onSubmit={props.onSubmit}
-      calculator={props.calculator}
-    />
-    <TakeDialog 
-      titleName={props.titleName}
-      onSubmit={props.onSubmit}
-      currentState={liveState}
-      calculator={props.calculator}
-    />
-    </>
+    <div style={LiveSeatStyle}>
+      <Seat
+        icon={icon}
+        name={props.titleName + " " + (liveState?.name || '')}
+        dialog={liveState?.message || ''}
+      />
+      <HistoryDialog
+        icon={icon}
+        eventName={props.eventName}
+        viewFunction={props.viewFunction}
+        titleName={props.titleName}
+        onSubmit={props.onSubmit}
+        calculator={props.calculator}
+      />
+      <TakeDialog
+        titleName={props.titleName}
+        onSubmit={props.onSubmit}
+        currentState={liveState}
+        calculator={props.calculator}
+      />
+    </div>
   );
 }
 

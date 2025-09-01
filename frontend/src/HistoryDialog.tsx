@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { LiveSeatProps } from './LiveSeat';
 import withEventHistory from './withEventHistory.tsx';
 import Seat from './Seat.tsx';
+import { SeatButtonStyle } from './SeatButtonStyle.ts';
 
 const dialogStyle: React.CSSProperties = {
   background: '#222',
@@ -37,18 +38,7 @@ function HistoryDialogBase(props: LiveSeatProps & { eventHistory?: any }) {
   return (
     <>
       <button
-        style={{
-          padding: '12px 24px',
-          borderRadius: 3,
-          border: 'none',
-          background: '#61dafb',
-          color: '#222',
-          fontWeight: 400,
-          fontSize: 14,
-          cursor: 'pointer',
-          marginBottom: 16,
-          marginRight: 16
-        }}
+        style={SeatButtonStyle}
         onClick={() => setOpen(true)}
       >
         Show History
@@ -78,17 +68,7 @@ function HistoryDialogBase(props: LiveSeatProps & { eventHistory?: any }) {
             </div>
             <button
               onClick={() => setOpen(false)}
-              style={{
-                padding: '12px 24px',
-                borderRadius: 6,
-                border: 'none',
-                background: '#61dafb',
-                color: '#222',
-                fontWeight: 500,
-                fontSize: 14,
-                cursor: 'pointer',
-                alignSelf: 'flex-end',
-              }}
+              style={SeatButtonStyle}
             >
               Close
             </button>

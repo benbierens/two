@@ -7,19 +7,11 @@ import ExplainDialog from './ExplainDialog.tsx';
 import PrototypeWarning from './PrototypeWarning.tsx';
 import { getProvider } from './getProvider.ts';
 import { getContract } from './getContract.ts';
+import { SeatButtonStyle } from './SeatButtonStyle.ts';
 
-const buttonStyle: React.CSSProperties = {
-  padding: '12px 24px',
-  borderRadius: 3,
-  border: 'none',
-  background: '#61dafb',
-  color: '#222',
-  fontWeight: 400,
-  fontSize: 14,
-  cursor: 'pointer',
-  marginTop: 12,
-  marginBottom: 24,
-};
+const appStyle: React.CSSProperties = {
+  display: 'flex',
+}
 
 function App() {
   const [error, setError] = useState<string | null>(null);
@@ -71,8 +63,8 @@ function App() {
   return (
     <div className="App">
       <PrototypeWarning open={showPrototypeWarning} onClose={() => setShowPrototypeWarning(false)} />
-      <header className="App-header" style={{ position: 'relative', minHeight: '100vh' }}>
-        <div style={{ marginTop: 80 }}>
+      <div style={appStyle}>
+        <div>
           {!showPrototypeWarning && (<>
           <LiveSeat
             icon={<span role="img" aria-label="user">🧑‍💻</span>}
@@ -90,16 +82,13 @@ function App() {
             onSubmit={takeSecond}
             calculator={secondCalculator}
           />
-          <br/>
-          <br/>
           <ExplainDialog />
-          <br/>
-          <button style={buttonStyle} onClick={handlePrototypeClick}>
+          <button style={SeatButtonStyle} onClick={handlePrototypeClick}>
             Content Warning
           </button>
           </>)}
         </div>
-      </header>
+      </div>
       
       {/* Error Modal */}
       {error && (

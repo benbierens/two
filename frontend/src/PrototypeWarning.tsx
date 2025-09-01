@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { SeatButtonStyle } from './SeatButtonStyle.ts';
 
 interface PrototypeWarningProps {
   open: boolean;
@@ -54,17 +55,7 @@ const PrototypeWarning: React.FC<PrototypeWarningProps> = ({ open, onClose }) =>
         </p>
         <button
           onClick={handleAccept}
-          style={{
-            padding: '12px 32px',
-            borderRadius: 6,
-            border: 'none',
-            background: '#61dafb',
-            color: '#222',
-            fontWeight: 600,
-            fontSize: 16,
-            cursor: 'pointer',
-            marginTop: 10,
-          }}
+          style={SeatButtonStyle}
         >
           I Understand
         </button>

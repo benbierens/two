@@ -22,14 +22,7 @@ function Seat({ icon, name, dialog }: SeatProps) {
     <div style={{
       display: 'flex',
       alignItems: 'center',
-      background: '#15161a',
-      borderRadius: '12px',
-      boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-      padding: '16px 24px',
-      minWidth: 320,
-      maxWidth: 600,
-      margin: '12px auto',
-      gap: 20
+      padding: '16px 16px',
     }}>
       <div style={{ fontSize: 36, marginRight: 20 }}>
         {ipfsImageUrl ? (
@@ -53,7 +46,7 @@ function Seat({ icon, name, dialog }: SeatProps) {
       </div>
       <div style={{ flex: 1 }}>
         <div style={{ fontWeight: 600, fontSize: 18, marginBottom: 4 }}>{name}</div>
-        <div style={{ color: '#AAA', fontSize: 15, wordBreak: 'break-word' }}>{displayDialog}</div>
+        <div style={{ color: '#DDD', fontSize: 17, wordBreak: 'break-word' }}>{displayDialog}</div>
       </div>
     </div>
   );

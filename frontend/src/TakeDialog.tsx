@@ -3,6 +3,7 @@ import { AmountCalculator } from './calculator';
 import { StateStruct } from './withLiveState';
 import { EthFormat } from './eth.ts';
 import Seat from './Seat.tsx';
+import { SeatButtonStyle } from './SeatButtonStyle.ts';
 
 const modalStyle: React.CSSProperties = {
   position: 'fixed',
@@ -41,31 +42,16 @@ const inputStyle: React.CSSProperties = {
   marginBottom: 8,
 };
 
-const openButtonStyle: React.CSSProperties = {
-  padding: '12px 24px',
-  borderRadius: 3,
+export const actionButtonStyle: React.CSSProperties = {
+  padding: '5px 24px',
   border: 'none',
   background: '#61dafb',
-  color: '#222',
-  fontWeight: 400,
+  color: '#111',
+  fontWeight: 600,
   fontSize: 14,
   cursor: 'pointer',
-  marginTop: 12,
-  marginBottom: 24,
-};
-
-const actionButtonStyle: React.CSSProperties = {
-padding: '12px 24px',
-borderRadius: 3,
-border: 'none',
-background: '#61dafb',
-color: '#222',
-fontWeight: 400,
-fontSize: 14,
-cursor: 'pointer',
-marginTop: 0,
-marginBottom: 0,
-};
+  margin: '4px 16px'
+}
 
 const subheaderStyle: React.CSSProperties = {
     fontSize: 16,
@@ -135,7 +121,7 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
 
   return (
     <>
-      <button style={openButtonStyle} onClick={() => setOpen(true)}>
+      <button style={SeatButtonStyle} onClick={() => setOpen(true)}>
         Become the {titleName}
       </button>
       {open && (
@@ -172,7 +158,7 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
             <div style={infoLineStyle}>The dev team receives {amounts.recoop} ({amounts.recoopPercent} %)</div>
 
             <button type="button" onClick={() => setOpen(false)}
-              aria-label="Cancel" style={actionButtonStyle}>
+              aria-label="Cancel" style={SeatButtonStyle}>
               Cancel
             </button>
             <button type="submit" style={actionButtonStyle}>
