@@ -5,10 +5,8 @@ import { firstCalculator, secondCalculator } from './calculator.ts';
 import { ethers } from 'ethers';
 import ExplainDialog from './ExplainDialog.tsx';
 import PrototypeWarning from './PrototypeWarning.tsx';
-
-const rpcUrl = 'http://localhost:3000/rpc';
-const contractAddress = "0xF9EF674780e21B74DE3141f41d751bc6c1507FA5";
-const abi = [{  "inputs": [{  "internalType": "address",  "name": "initialOwner",  "type": "address"},{  "internalType": "uint256",  "name": "initialAmount",  "type": "uint256"},{  "internalType": "string",  "name": "initialName",  "type": "string"},{  "internalType": "string",  "name": "initialMessage",  "type": "string"}  ],  "stateMutability": "payable",  "type": "constructor"},{  "anonymous": false,  "inputs": [{  "indexed": false,  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "indexed": false,  "internalType": "address",  "name": "newOwner",  "type": "address"},{  "indexed": false,  "internalType": "string",  "name": "name",  "type": "string"},{  "indexed": false,  "internalType": "string",  "name": "msg",  "type": "string"}  ],  "name": "FirstChanged",  "type": "event"},{  "anonymous": false,  "inputs": [{  "indexed": false,  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "indexed": false,  "internalType": "address",  "name": "newOwner",  "type": "address"},{  "indexed": false,  "internalType": "string",  "name": "name",  "type": "string"},{  "indexed": false,  "internalType": "string",  "name": "msg",  "type": "string"}  ],  "name": "SecondChanged",  "type": "event"},{  "inputs": [],  "name": "first",  "outputs": [{  "internalType": "address payable",  "name": "owner",  "type": "address"},{  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "internalType": "string",  "name": "name",  "type": "string"},{  "internalType": "string",  "name": "message",  "type": "string"}  ],  "stateMutability": "view",  "type": "function"},{  "inputs": [],  "name": "getFirstState",  "outputs": [{  "internalType": "address",  "name": "owner",  "type": "address"},{  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "internalType": "string",  "name": "name",  "type": "string"},{  "internalType": "string",  "name": "message",  "type": "string"}  ],  "stateMutability": "view",  "type": "function"},{  "inputs": [],  "name": "getSecondState",  "outputs": [{  "internalType": "address",  "name": "owner",  "type": "address"},{  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "internalType": "string",  "name": "name",  "type": "string"},{  "internalType": "string",  "name": "message",  "type": "string"}  ],  "stateMutability": "view",  "type": "function"},{  "inputs": [],  "name": "recoop",  "outputs": [{  "internalType": "address payable",  "name": "",  "type": "address"}  ],  "stateMutability": "view",  "type": "function"},{  "inputs": [],  "name": "second",  "outputs": [{  "internalType": "address payable",  "name": "owner",  "type": "address"},{  "internalType": "uint256",  "name": "amount",  "type": "uint256"},{  "internalType": "string",  "name": "name",  "type": "string"},{  "internalType": "string",  "name": "message",  "type": "string"}  ],  "stateMutability": "view",  "type": "function"},{  "inputs": [{  "internalType": "string",  "name": "newName",  "type": "string"},{  "internalType": "string",  "name": "newMessage",  "type": "string"}  ],  "name": "takeFirst",  "outputs": [],  "stateMutability": "payable",  "type": "function"},{  "inputs": [{  "internalType": "string",  "name": "newName",  "type": "string"},{  "internalType": "string",  "name": "newMessage",  "type": "string"}  ],  "name": "takeSecond",  "outputs": [],  "stateMutability": "payable",  "type": "function"}  ];
+import { getProvider } from './getProvider.ts';
+import { getContract } from './getContract.ts';
 
 const buttonStyle: React.CSSProperties = {
   padding: '12px 24px',
@@ -32,22 +30,12 @@ function App() {
     setShowPrototypeWarning(true);
   };
 
-  const getProvider = () =>{
-      if (rpcUrl) {
-        return new ethers.JsonRpcProvider(rpcUrl);
-      } else if ((window as any).ethereum) {
-        return new ethers.BrowserProvider((window as any).ethereum);
-      } else {
-        setError("No provider");
-        throw new Error("No provider");
-      }
-  }
-
   const takeFirst = async (data) => {
     try {
       const provider = getProvider();
       const signer = await provider.getSigner("0x10420A3dE36231E12eb601F45b4004311372dcEa");
-      const contract = new ethers.Contract(contractAddress, abi, signer);
+      const acontract = getContract();
+      const contract = new ethers.Contract(acontract.contractAddress, acontract.abi, signer);
       const tx = await contract.takeFirst(data.name, data.dialog, {
         value: data.newAmount
       });
@@ -63,7 +51,8 @@ function App() {
     try {
       const provider = getProvider();
       const signer = await provider.getSigner("0x10420A3dE36231E12eb601F45b4004311372dcEa");
-      const contract = new ethers.Contract(contractAddress, abi, signer);
+      const acontract = getContract();
+      const contract = new ethers.Contract(acontract.contractAddress, acontract.abi, signer);
       const tx = await contract.takeSecond(data.name, data.dialog, {
         value: data.newAmount
       });
@@ -87,22 +76,16 @@ function App() {
           {!showPrototypeWarning && (<>
           <LiveSeat
             icon={<span role="img" aria-label="user">🧑‍💻</span>}
-            contractAddress={contractAddress}
-            abi={abi}
-            eventName="FirstChanged" // dummy value
-            viewFunction="getFirstState" // dummy value
-            rpcUrl={rpcUrl}
+            eventName="FirstChanged"
+            viewFunction="getFirstState"
             titleName="Master"
             onSubmit={takeFirst}
             calculator={firstCalculator}
           />
           <LiveSeat
             icon={<span role="img" aria-label="robot">🤖</span>}
-            contractAddress={contractAddress}
-            abi={abi}
-            eventName="SecondChanged" // dummy value
-            viewFunction="getSecondState" // dummy value
-            rpcUrl={rpcUrl}
+            eventName="SecondChanged"
+            viewFunction="getSecondState"
             titleName="Apprentice"
             onSubmit={takeSecond}
             calculator={secondCalculator}

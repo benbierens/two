@@ -3,15 +3,13 @@ import Seat from './Seat.tsx';
 import withLiveState, { StateStruct } from './withLiveState.tsx';
 import TakeDialog from './TakeDialog.tsx';
 import { AmountCalculator } from './calculator.ts';
+import HistoryDialog from './HistoryDialog.tsx';
 
-interface LiveSeatProps {
+export interface LiveSeatProps {
   icon: any;
-  contractAddress: string;
-  abi: any;
   eventName: string;
   viewFunction: string;
   titleName: string;
-  rpcUrl: string;
   onSubmit: (data: { name: string; dialog: string }) => void;
   calculator: AmountCalculator;
 }
@@ -25,6 +23,14 @@ function LiveSeatBase(props: LiveSeatProps & { liveState?: StateStruct | null })
       name={props.titleName + " " + (liveState?.name || '')}
       dialog={liveState?.message || ''}
     />
+    <HistoryDialog
+      icon={icon}
+      eventName={props.eventName}
+      viewFunction={props.viewFunction}
+      titleName={props.titleName}
+      onSubmit={props.onSubmit}
+      calculator={props.calculator}
+    />
     <TakeDialog 
       titleName={props.titleName}
       onSubmit={props.onSubmit}
@@ -36,18 +42,15 @@ function LiveSeatBase(props: LiveSeatProps & { liveState?: StateStruct | null })
 }
 
 const LiveSeat = (props: LiveSeatProps) => {
-  const { contractAddress, abi, eventName, viewFunction, rpcUrl, ...rest } = props;
+  const {eventName, viewFunction, ...rest } = props;
   const Enhanced = React.useMemo(
     () =>
       withLiveState(LiveSeatBase, {
-        contractAddress,
-        abi,
         eventName,
         viewFunction,
         propName: 'liveState',
-        rpcUrl,
       }),
-    [contractAddress, abi, eventName, viewFunction, rpcUrl]
+    [eventName, viewFunction]
   );
   return <Enhanced {...props} />;
 };

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AmountCalculator } from './calculator';
 import { StateStruct } from './withLiveState';
 import { EthFormat } from './eth.ts';
+import Seat from './Seat.tsx';
 
 const modalStyle: React.CSSProperties = {
   position: 'fixed',
@@ -20,7 +21,7 @@ const dialogStyle: React.CSSProperties = {
   background: '#222',
   borderRadius: 16,
   padding: 32,
-  minWidth: 320,
+  minWidth: 620,
   maxWidth: 800,
   color: '#fff',
   boxShadow: '0 4px 32px rgba(0,0,0,0.2)',
@@ -141,13 +142,14 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
         <div style={modalStyle}>
           <form style={dialogStyle} onSubmit={handleSubmit}>
             <h2 style={{ margin: 0 }}>Become the {titleName}</h2>
+            <h3 style={subheaderStyle}>Input</h3>
             <input
               style={inputStyle}
               type="text"
               placeholder="Your name"
               value={name}
               onChange={e => setName(e.target.value)}
-              maxLength={24}
+              maxLength={36}
               required
             />
             <textarea
@@ -158,6 +160,10 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
               maxLength={256}
               required
             />
+            <h3 style={subheaderStyle}>Preview</h3>
+            <Seat icon={<span role="img" aria-label="user">🧑‍💻</span>}
+              name={titleName + " " + (name || '')}
+              dialog={dialog || ''} />
             <h3 style={subheaderStyle}>Transaction</h3>
             <div style={infoLineStyle}>You pay {amounts.cost}</div>
             <div style={infoLineStyle}>You become the new {titleName}</div>

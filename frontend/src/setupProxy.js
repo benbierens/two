@@ -4,7 +4,7 @@ module.exports = function(app) {
   app.use(
     '/rpc',
     createProxyMiddleware({
-      target: 'http://localhost:8545',
+      target: 'http://192.168.178.38:8545',
       changeOrigin: true,
       pathRewrite: {
         '^/rpc': '',
@@ -15,7 +15,7 @@ module.exports = function(app) {
   app.use(
     '/ws',
     createProxyMiddleware({
-      target: 'ws://localhost:8554',
+      target: 'ws://192.168.178.38:8554',
       changeOrigin: true,
       ws: true,
       pathRewrite: {

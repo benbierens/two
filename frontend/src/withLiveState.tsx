@@ -1,6 +1,8 @@
 import React, { useState, useCallback } from 'react';
 import { ethers } from 'ethers';
 import withContractEvent from './withContractEvent.tsx';
+import { getProvider } from './getProvider.ts'; // <-- add this import
+import { getContract } from './getContract.ts';
 
 export interface StateStruct {
   owner: string;
@@ -10,34 +12,30 @@ export interface StateStruct {
 }
 
 interface WithLiveStateOptions {
-  contractAddress: string;
-  abi: any;
   eventName: string;
   viewFunction: string;
   propName?: string; // name of the prop to inject, default: 'liveState'
-  rpcUrl?: string; // optional RPC endpoint
 }
 
 function withLiveState<P>(
   WrappedComponent: React.ComponentType<P>,
   options: WithLiveStateOptions
 ) {
-  const { contractAddress, abi, eventName, viewFunction, propName = 'liveState', rpcUrl } = options;
+  const { eventName, viewFunction, propName = 'liveState' } = options;
 
   function WithLiveStateHOC(props: P) {
     const [state, setState] = useState<StateStruct | null>(null);
 
     const fetchState = useCallback(async () => {
       let provider;
-      if (rpcUrl) {
-        provider = new ethers.JsonRpcProvider(rpcUrl);
-      } else if ((window as any).ethereum) {
-        provider = new ethers.BrowserProvider((window as any).ethereum);
-      } else {
+      try {
+        provider = getProvider();
+      } catch {
         setState(null);
         return;
       }
-      const contract = new ethers.Contract(contractAddress, abi, provider);
+      const acontract = getContract();
+      const contract = new ethers.Contract(acontract.contractAddress, acontract.abi, provider);
       try {
         const result = await contract[viewFunction]();
         setState({
@@ -49,15 +47,12 @@ function withLiveState<P>(
       } catch (err) {
         setState(null);
       }
-    }, [rpcUrl]);
+    }, []);
 
     // Subscribe to event and update state
     const Enhanced = withContractEvent(
       () => null,
       {
-        rpcUrl,
-        contractAddress,
-        abi,
         eventName,
         onEvent: fetchState,
       }
