@@ -46,9 +46,10 @@ interface TakeDialogProps {
   onSubmit?: (data: { name: string; dialog: string, newAmount: bigint }) => void;
   currentState: StateStruct;
   calculator: AmountCalculator;
+  iconSet: number;
 }
 
-const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentState, calculator }: TakeDialogProps) => {
+const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentState, calculator, iconSet }: TakeDialogProps) => {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
   const [dialog, setDialog] = useState('');
@@ -124,9 +125,10 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
                 />
               </div>
               <h3 style={subheaderStyle}>Preview</h3>
-              <Seat icon={<span role="img" aria-label="user">🧑‍💻</span>}
+              <Seat iconSet={iconSet}
                 name={titleName + " " + (name || '')}
-                dialog={dialog || ''} />
+                dialog={dialog || ''}
+                blocks={[]} />
               <h3 style={subheaderStyle}>Transaction</h3>
               <div style={infoLineStyle}>You pay {amounts.cost}</div>
               <div style={infoLineStyle}>You become the new {titleName}</div>

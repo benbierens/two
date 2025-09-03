@@ -48,6 +48,7 @@ function LiveSeatBase(props: LiveSeatProps & { liveState?: StateStruct | null })
           onSubmit={props.onSubmit}
           currentState={liveState}
           calculator={props.calculator}
+          iconSet={iconSet}
         />
       </>)}
     </div>

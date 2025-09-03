@@ -86,7 +86,7 @@ function Seat({ iconSet, name, dialog, blocks }: SeatProps) {
       <div style={{ flex: 1 }}>
         <div style={{ fontWeight: 600, fontSize: 18, marginBottom: 4, wordBreak: 'break-all' }}>{name}</div>
         <div style={{ color: '#DDD', fontSize: 17, wordBreak: 'break-word' }}>{displayDialog}</div>
-        <div>{fullHash}</div>
+        {/* <div>{fullHash}</div> */}
       </div>
       </>)}
     </div>
