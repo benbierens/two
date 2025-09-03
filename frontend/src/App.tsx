@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from "axios";
 import './App.css';
 import LiveSeat from './LiveSeat.tsx';
 import { firstCalculator, secondCalculator } from './calculator.ts';
@@ -16,6 +17,7 @@ const appStyle: React.CSSProperties = {
 function App() {
   const [error, setError] = useState<string | null>(null);
   const [showPrototypeWarning, setShowPrototypeWarning] = useState(true);
+  const [blocks, setBlocks] = useState<number[]>([]);
   
   const handlePrototypeClick = () => {
     localStorage.removeItem('prototypeWarningAccepted');
@@ -60,11 +62,23 @@ function App() {
     setError(null);
   }
 
+  useEffect(() =>{
+    axios.get("/blocks.json").then((res) => {
+      if (!res.data || res.data.length < 1) {
+        setBlocks([]);
+      }
+      else {
+        setBlocks(res.data);
+      }
+    })
+  }, []);
+
   return (
     <div className="App">
       <PrototypeWarning open={showPrototypeWarning} onClose={() => setShowPrototypeWarning(false)} />
       <div style={appStyle}>
         <div>
+          {blocks.length < 1 && (<>No blocks!</>)}
           {!showPrototypeWarning && (<>
           <LiveSeat
             iconSet={0}
@@ -73,6 +87,7 @@ function App() {
             titleName="Master"
             onSubmit={takeFirst}
             calculator={firstCalculator}
+            blocks={blocks}
           />
           <LiveSeat
             iconSet={1}
@@ -81,6 +96,7 @@ function App() {
             titleName="Apprentice"
             onSubmit={takeSecond}
             calculator={secondCalculator}
+            blocks={blocks}
           />
           <ExplainDialog />
           <button style={SeatButtonStyle} onClick={handlePrototypeClick}>

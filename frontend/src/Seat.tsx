@@ -4,10 +4,17 @@ interface SeatProps {
   iconSet: number;
   name: string;
   dialog: string;
+  blocks: number[];
 }
 
 function ipfsToUrl(ipfsCid: string): string {
   return `https://ipfs.io/ipfs/${ipfsCid}`;
+}
+
+function hashStr(string) {
+  return Math.abs(string.split('').reduce((hash, char) => {
+      return char.charCodeAt(0) + (hash << 6) + (hash << 16) - hash;
+  }, 0));
 }
 
 const iconSet1 = [
@@ -21,9 +28,7 @@ const iconSet2 = [
 ]
 
 function getDefaultIcon(iconSet, name): string {
-  const utf8Encode = new TextEncoder();
-  const bytes = utf8Encode.encode(name);
-  const byteSum = bytes.reduce((p, c) => c + p);
+  const byteSum = hashStr(name);
 
   if (iconSet > 0)  {
     const iconIndex = byteSum % iconSet2.length;
@@ -40,13 +45,18 @@ const iconStyle = {
   objectFit: 'cover'
 }
 
-function Seat({ iconSet, name, dialog }: SeatProps) {
+function isBlocked(blocks, fullHash) {
+   return blocks.includes(fullHash);
+}
+
+function Seat({ iconSet, name, dialog, blocks }: SeatProps) {
   // Check if dialog contains IPFS URL
   const ipfsMatch = dialog.match(/\/ipfs:\/\/([a-zA-Z0-9]+)/);
   const ipfsImageUrl = ipfsMatch ? ipfsToUrl(ipfsMatch[1]) : null;
 
   // Filter out IPFS URL from dialog text when displaying image
   const displayDialog = ipfsImageUrl ? dialog.replace(/\/ipfs:\/\/[a-zA-Z0-9]+/g, '').trim() : dialog;
+  const fullHash = hashStr(name + dialog);
 
   return (
     <div style={{
@@ -54,7 +64,12 @@ function Seat({ iconSet, name, dialog }: SeatProps) {
       alignItems: 'center',
       padding: '16px 16px',
     }}>
-      <div style={{ fontSize: 36, marginRight: 20 }}>
+      {isBlocked(blocks, fullHash) ? (<>
+        <div style={{ fontWeight: 600, fontSize: 18, marginBottom: 4, wordBreak: 'break-all' }}>
+          This entry has been blocked by the frontend host.
+        </div>
+      </>) : (<>
+        <div style={{ fontSize: 36, marginRight: 20 }}>
         {ipfsImageUrl ? (
           <img 
             src={ipfsImageUrl} 
@@ -71,7 +86,9 @@ function Seat({ iconSet, name, dialog }: SeatProps) {
       <div style={{ flex: 1 }}>
         <div style={{ fontWeight: 600, fontSize: 18, marginBottom: 4, wordBreak: 'break-all' }}>{name}</div>
         <div style={{ color: '#DDD', fontSize: 17, wordBreak: 'break-word' }}>{displayDialog}</div>
+        <div>{fullHash}</div>
       </div>
+      </>)}
     </div>
   );
 }

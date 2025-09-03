@@ -12,6 +12,7 @@ export interface LiveSeatProps {
   titleName: string;
   onSubmit: (data: { name: string; dialog: string }) => void;
   calculator: AmountCalculator;
+  blocks: number[];
 }
 
 const LiveSeatStyle: React.CSSProperties = {
@@ -22,7 +23,7 @@ const LiveSeatStyle: React.CSSProperties = {
 };
 
 function LiveSeatBase(props: LiveSeatProps & { liveState?: StateStruct | null }) {
-  const { iconSet, liveState } = props;
+  const { iconSet, liveState, blocks } = props;
   return (
     <div style={LiveSeatStyle}>
       {!liveState && (<>Web3 connection not available...</>)}
@@ -31,6 +32,7 @@ function LiveSeatBase(props: LiveSeatProps & { liveState?: StateStruct | null })
           iconSet={iconSet}
           name={props.titleName + " " + (liveState?.name || '')}
           dialog={liveState?.message || ''}
+          blocks={blocks}
         />
         <HistoryDialog
           iconSet={iconSet}
@@ -39,6 +41,7 @@ function LiveSeatBase(props: LiveSeatProps & { liveState?: StateStruct | null })
           titleName={props.titleName}
           onSubmit={props.onSubmit}
           calculator={props.calculator}
+          blocks={blocks}
         />
         <TakeDialog
           titleName={props.titleName}

@@ -7,7 +7,7 @@ import { dialogStyle, overlayStyle } from './DialogStyle.ts';
 
 function HistoryDialogBase(props: LiveSeatProps & { eventHistory?: any }) {
   // const { eventHistory, titleName } = props;
-  const { iconSet, titleName } = props;
+  const { iconSet, titleName, blocks } = props;
   const [open, setOpen] = useState(false);
 
   const eventHistory = {
@@ -237,7 +237,7 @@ function HistoryDialogBase(props: LiveSeatProps & { eventHistory?: any }) {
                   {eventHistory.events.map((ev: any, idx: number) => (
                     <li key={ev.transactionHash + idx} style={{ marginBottom: 48, borderBottom: '1px solid #444', paddingBottom: 8 }}>
                       <div>
-                        <Seat iconSet={iconSet} name={ev.args?.name} dialog={ev.args?.msg} />
+                        <Seat iconSet={iconSet} name={ev.args?.name} dialog={ev.args?.msg} blocks={blocks} />
                       </div>
                       <div style={{ fontSize: 12, color: '#aaa', marginRight: 12 }}>
                         Block: {ev.blockNumber} | UTC: {ev.utcTimestamp} | Tx: {ev.transactionHash}
