@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface SeatProps {
-  icon: any;
+  iconSet: number;
   name: string;
   dialog: string;
 }
@@ -10,7 +10,37 @@ function ipfsToUrl(ipfsCid: string): string {
   return `https://ipfs.io/ipfs/${ipfsCid}`;
 }
 
-function Seat({ icon, name, dialog }: SeatProps) {
+const iconSet1 = [
+  "./icon_1_1.png",
+  "./icon_1_2.png"
+]
+
+const iconSet2 = [
+  "./icon_2_1.png",
+  "./icon_2_2.png"
+]
+
+function getDefaultIcon(iconSet, name): string {
+  const utf8Encode = new TextEncoder();
+  const bytes = utf8Encode.encode(name);
+  const byteSum = bytes.reduce((p, c) => c + p);
+
+  if (iconSet > 0)  {
+    const iconIndex = byteSum % iconSet2.length;
+    return iconSet2[iconIndex];
+  }
+  const iconIndex = byteSum % iconSet2.length;
+  return iconSet1[iconIndex];
+}
+
+const iconStyle = {
+  width: 128,
+  height: 128,
+  borderRadius: '4px',
+  objectFit: 'cover'
+}
+
+function Seat({ iconSet, name, dialog }: SeatProps) {
   // Check if dialog contains IPFS URL
   const ipfsMatch = dialog.match(/\/ipfs:\/\/([a-zA-Z0-9]+)/);
   const ipfsImageUrl = ipfsMatch ? ipfsToUrl(ipfsMatch[1]) : null;
@@ -29,20 +59,14 @@ function Seat({ icon, name, dialog }: SeatProps) {
           <img 
             src={ipfsImageUrl} 
             alt="IPFS Image"
-            style={{
-              width: 128,
-              height: 128,
-              borderRadius: '4px',
-              objectFit: 'cover'
-            }}
+            style={iconStyle}
             onError={(e) => {
               // Fallback to original icon if image fails to load
               e.currentTarget.style.display = 'none';
               e.currentTarget.nextSibling.style.display = 'block';
             }}
           />
-        ) : null}
-        <span style={{ display: ipfsImageUrl ? 'none' : 'block' }}>{icon}</span>
+        ) : (<img style={iconStyle} src={getDefaultIcon(iconSet, name)}/>)}
       </div>
       <div style={{ flex: 1 }}>
         <div style={{ fontWeight: 600, fontSize: 18, marginBottom: 4, wordBreak: 'break-all' }}>{name}</div>
@@ -52,4 +76,4 @@ function Seat({ icon, name, dialog }: SeatProps) {
   );
 }
 
-export default Seat; 
+export default Seat;

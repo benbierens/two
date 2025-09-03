@@ -67,7 +67,7 @@ function App() {
         <div>
           {!showPrototypeWarning && (<>
           <LiveSeat
-            icon={<span role="img" aria-label="user">🧑‍💻</span>}
+            iconSet={0}
             eventName="FirstChanged"
             viewFunction="getFirstState"
             titleName="Master"
@@ -75,7 +75,7 @@ function App() {
             calculator={firstCalculator}
           />
           <LiveSeat
-            icon={<span role="img" aria-label="robot">🤖</span>}
+            iconSet={1}
             eventName="SecondChanged"
             viewFunction="getSecondState"
             titleName="Apprentice"

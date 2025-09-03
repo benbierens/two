@@ -6,7 +6,7 @@ import { AmountCalculator } from './calculator.ts';
 import HistoryDialog from './HistoryDialog.tsx';
 
 export interface LiveSeatProps {
-  icon: any;
+  iconSet: number;
   eventName: string;
   viewFunction: string;
   titleName: string;
@@ -22,28 +22,31 @@ const LiveSeatStyle: React.CSSProperties = {
 };
 
 function LiveSeatBase(props: LiveSeatProps & { liveState?: StateStruct | null }) {
-  const { icon, liveState } = props;
+  const { iconSet, liveState } = props;
   return (
     <div style={LiveSeatStyle}>
-      <Seat
-        icon={icon}
-        name={props.titleName + " " + (liveState?.name || '')}
-        dialog={liveState?.message || ''}
-      />
-      <HistoryDialog
-        icon={icon}
-        eventName={props.eventName}
-        viewFunction={props.viewFunction}
-        titleName={props.titleName}
-        onSubmit={props.onSubmit}
-        calculator={props.calculator}
-      />
-      <TakeDialog
-        titleName={props.titleName}
-        onSubmit={props.onSubmit}
-        currentState={liveState}
-        calculator={props.calculator}
-      />
+      {!liveState && (<>Web3 connection not available...</>)}
+      {liveState && (<>
+        <Seat
+          iconSet={iconSet}
+          name={props.titleName + " " + (liveState?.name || '')}
+          dialog={liveState?.message || ''}
+        />
+        <HistoryDialog
+          iconSet={iconSet}
+          eventName={props.eventName}
+          viewFunction={props.viewFunction}
+          titleName={props.titleName}
+          onSubmit={props.onSubmit}
+          calculator={props.calculator}
+        />
+        <TakeDialog
+          titleName={props.titleName}
+          onSubmit={props.onSubmit}
+          currentState={liveState}
+          calculator={props.calculator}
+        />
+      </>)}
     </div>
   );
 }
