@@ -25,16 +25,19 @@ const PrototypeWarning: React.FC<PrototypeWarningProps> = ({ open, onClose }) =>
   return (
     <div style={overlayStyle}>
       <div style={dialogStyle}>
-        <h2 style={{ margin: 0, color: '#ffb300', fontSize: 28 }}>Prototype Warning</h2>
+        <h2 style={{ margin: 0, color: '#ffb300', fontSize: 28 }}>Content Warning</h2>
         <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, textAlign: 'center' }}>
-          This is a prototype application for demonstration purposes only.<br/>
-          Do not use with real funds. Features and security are incomplete.
+          This application displays text and images provided by external parties, companies, or individuals. It sources this data from the Ethereum network. This application has no means to detect harmful content. Please proceed with caution. Proceed at your own risk.<br/>
+        </p>
+        <h2 style={{ margin: 0, color: '#ffb300', fontSize: 28 }}>Transaction Warning</h2>
+        <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, textAlign: 'center' }}>
+          This application can provide Ethereum transactions that the user may sign. These transactions cannot be reversed. Always use caution when signing a transaction. Proceed at your own risk.<br/>
         </p>
         <button
           onClick={handleAccept}
           style={SeatButtonStyle}
         >
-          I Understand
+          I Understand. Proceed.
         </button>
       </div>
     </div>

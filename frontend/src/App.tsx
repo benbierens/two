@@ -98,10 +98,10 @@ function App() {
             calculator={secondCalculator}
             blocks={blocks}
           />
-          <ExplainDialog />
           <button style={SeatButtonStyle} onClick={handlePrototypeClick}>
-            Content Warning
+            Warning
           </button>
+          <ExplainDialog />
           </>)}
         </div>
       </div>
