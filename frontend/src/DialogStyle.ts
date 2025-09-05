@@ -4,8 +4,6 @@ export const dialogStyle: React.CSSProperties = {
   background: '#222',
   borderRadius: 4,
   padding: 24,
-  minWidth: 320,
-  maxWidth: 1400,
   color: '#fff',
   boxShadow: '0 4px 32px rgba(0,0,0,0.2)',
   position: 'relative',

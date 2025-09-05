@@ -1,0 +1,25 @@
+.seatName {
+  font-weight: 600;
+  font-size: large;
+  margin-bottom: 4;
+  word-break: break-all;
+  display: inline-block;
+}
+
+.seatName .tooltiptext {
+  visibility: hidden;
+  width: 120px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  padding: 5px 0;
+  border-radius: 6px;
+  font-size: small;
+ 
+  position: absolute;
+  z-index: 1;
+}
+
+.seatName:hover .tooltiptext {
+  visibility: visible;
+}

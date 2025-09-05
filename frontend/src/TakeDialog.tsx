@@ -86,9 +86,9 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
         cost: EthFormat(a.weiCost),
         payout: EthFormat(a.weiPayout),
         recoop: EthFormat(a.weiRecoop),
-        payoutPercent: 100.0 * (payout / cost),
+        payoutPercent: `${100.0 * (payout / cost)}`.slice(0, 5),
         payoutTotal: EthFormat(a.weiPayout - currentState.amount),
-        recoopPercent: 100.0 * (recoop / cost),
+        recoopPercent: `${100.0 * (recoop / cost)}`.slice(0, 5),
       }
     },
     [calculator, currentState]
@@ -132,9 +132,9 @@ const TakeDialog: React.FC<TakeDialogProps> = ({ titleName, onSubmit, currentSta
               <h3 style={subheaderStyle}>Transaction</h3>
               <div style={infoLineStyle}>You pay {amounts.cost}</div>
               <div style={infoLineStyle}>You become the new {titleName}</div>
-              <div style={infoLineStyle}>The previous {titleName} receives {amounts.payout} ({amounts.payoutPercent} %)</div>
-              <div style={infoLineStyle}>That is {amounts.payoutTotal} more than what they paid to become the {titleName}</div>
-              <div style={infoLineStyle}>The dev team receives {amounts.recoop} ({amounts.recoopPercent} %)</div>
+              <div style={infoLineStyle}>The previous {titleName} receives {amounts.payout} ({amounts.payoutPercent}%)</div>
+              <div style={infoLineStyle}>The dev team receives {amounts.recoop} ({amounts.recoopPercent}%)</div>
+              <div style={infoLineStyle}>Transactions cannot be reversed. Read "How it works" before proceeding.</div>
             </div>
             <button type="button" onClick={() => setOpen(false)}
               aria-label="Cancel" style={SeatButtonStyle}>

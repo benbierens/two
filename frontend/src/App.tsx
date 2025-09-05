@@ -84,7 +84,7 @@ function App() {
             iconSet={0}
             eventName="FirstChanged"
             viewFunction="getFirstState"
-            titleName="Master"
+            titleName="Crypto Master"
             onSubmit={takeFirst}
             calculator={firstCalculator}
             blocks={blocks}
@@ -93,7 +93,7 @@ function App() {
             iconSet={1}
             eventName="SecondChanged"
             viewFunction="getSecondState"
-            titleName="Apprentice"
+            titleName="Crypto Apprentice"
             onSubmit={takeSecond}
             calculator={secondCalculator}
             blocks={blocks}

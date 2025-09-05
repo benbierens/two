@@ -1,4 +1,5 @@
 import React from 'react';
+import './Seat.css';
 
 interface SeatProps {
   iconSet: number;
@@ -60,6 +61,7 @@ function Seat({ iconSet, name, dialog, blocks }: SeatProps) {
 
   return (
     <div style={{
+      background: '#223',
       display: 'flex',
       alignItems: 'center',
       padding: '16px 16px',
@@ -84,7 +86,9 @@ function Seat({ iconSet, name, dialog, blocks }: SeatProps) {
         ) : (<img style={iconStyle} src={getDefaultIcon(iconSet, name)}/>)}
       </div>
       <div style={{ flex: 1 }}>
-        <div style={{ fontWeight: 600, fontSize: 18, marginBottom: 4, wordBreak: 'break-all' }}>{name}</div>
+        <div className="seatName">{name}
+          <div className="tooltiptext">{fullHash}</div>
+        </div>
         <div style={{ color: '#DDD', fontSize: 17, wordBreak: 'break-word' }}>{displayDialog}</div>
         {/* <div>{fullHash}</div> */}
       </div>
