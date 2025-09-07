@@ -27,7 +27,7 @@ function App() {
   const takeFirst = async (data) => {
     try {
       const provider = getProvider();
-      const signer = await provider.getSigner("0x10420A3dE36231E12eb601F45b4004311372dcEa");
+      const signer = await provider.getSigner();
       const acontract = getContract();
       const contract = new ethers.Contract(acontract.contractAddress, acontract.abi, signer);
       const tx = await contract.takeFirst(data.name, data.dialog, {
@@ -44,7 +44,7 @@ function App() {
   const takeSecond = async (data) => {
     try {
       const provider = getProvider();
-      const signer = await provider.getSigner("0x10420A3dE36231E12eb601F45b4004311372dcEa");
+      const signer = await provider.getSigner();
       const acontract = getContract();
       const contract = new ethers.Contract(acontract.contractAddress, acontract.abi, signer);
       const tx = await contract.takeSecond(data.name, data.dialog, {
