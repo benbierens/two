@@ -19,13 +19,29 @@ function hashStr(string) {
 }
 
 const iconSet1 = [
-  "./icon_1_1.png",
-  "./icon_1_2.png"
+  "./icon_1_1.jpg",
+  "./icon_1_2.jpg",
+  "./icon_1_3.jpg",
+  "./icon_1_4.jpg",
+  "./icon_1_5.jpg",
+  "./icon_1_6.jpg",
+  "./icon_1_7.jpg",
+  "./icon_1_8.jpg",
+  "./icon_1_9.jpg",
+  "./icon_1_10.jpg",
+  "./icon_1_11.jpg",
+  "./icon_1_12.jpg"
 ]
 
 const iconSet2 = [
-  "./icon_2_1.png",
-  "./icon_2_2.png"
+  "./icon_2_1.jpg",
+  "./icon_2_2.jpg",
+  "./icon_2_3.jpg",
+  "./icon_2_4.jpg",
+  "./icon_2_5.jpg",
+  "./icon_2_6.jpg",
+  "./icon_2_7.jpg",
+  "./icon_2_8.jpg"
 ]
 
 function getDefaultIcon(iconSet, name): string {
@@ -35,7 +51,7 @@ function getDefaultIcon(iconSet, name): string {
     const iconIndex = byteSum % iconSet2.length;
     return iconSet2[iconIndex];
   }
-  const iconIndex = byteSum % iconSet2.length;
+  const iconIndex = byteSum % iconSet1.length;
   return iconSet1[iconIndex];
 }
 
