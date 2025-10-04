@@ -26,6 +26,7 @@ const ExplainDialog: React.FC = () => {
                 There are always two seats.<br/>
                 You can buy a seat from its current owner by paying a fixed percentage more for it than the current owner did. For the first seat, it is +20%. For the second seat, it is +10%.<br/>
                 When you buy a seat, you set a new name and message text for it. When you own a seat and if someone else purchases it, you will receive most of the eth they used to buy it. This is guaranteed to be more than what you have paid for it previously. A small percentage is reserved for the project team to recoop the costs of hosting, development, and possibly future projects.<br/>
+                Names and messages become part of the Ethereum blockchain forever. They cannot be edited or erased. Write something profound.<br/>
                 <h2>Example</h2>
                 <ul>
                   <li>Person A currently has the first seat, which they purchased for 0.01 ETH.</li>
