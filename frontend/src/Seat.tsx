@@ -77,7 +77,7 @@ function Seat({ iconSet, name, dialog, blocks }: SeatProps) {
 
   return (
     <div style={{
-      background: '#223',
+      background: '#282c34',
       display: 'flex',
       alignItems: 'center',
       padding: '16px 16px',
@@ -106,7 +106,6 @@ function Seat({ iconSet, name, dialog, blocks }: SeatProps) {
           <div className="tooltiptext">{fullHash}</div>
         </div>
         <div style={{ color: '#DDD', fontSize: 17, wordBreak: 'break-word' }}>{displayDialog}</div>
-        {/* <div>{fullHash}</div> */}
       </div>
       </>)}
     </div>
