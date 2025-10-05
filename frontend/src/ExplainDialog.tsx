@@ -41,6 +41,8 @@ const ExplainDialog: React.FC = () => {
                 <h2>Icons</h2>
                 If you buy a seat and end your message with an IPFS CID that resolves to an image, then that image will be displayed as the icon for your seat. Example: "This is how you add an icon to your seat./ipfs://QmQqzMTavQgT4f4T5v6PWBp7XNKtoPmC9jvn12WPT3gkSE". The text "/ipfs://" and everything after it will be excluded from the displayed text.<br/>
                 You can use the Preview in the transaction window to confirm that your icon is working before you commit to any transaction.
+                <h2>Sources</h2>
+                Source code for SmartContract and frontend: <a href="https://github.com/benbierens/two">Github</a>
             </div>
             <button
               onClick={() => setOpen(false)}

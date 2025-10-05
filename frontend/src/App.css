@@ -14,3 +14,11 @@ body {
 .App-link {
   color: #61dafb;
 }
+
+a:link {
+  color: #ccf;
+}
+
+a:visited {
+  color: #ccf;
+}
