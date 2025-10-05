@@ -18,6 +18,8 @@ describe("AlwaysTwo - Second", function () {
       owner.address,
       initialAmount,
       initialName,
+      initialName,
+      initialMessage,
       initialMessage,
       { value: initialAmount }
     );
