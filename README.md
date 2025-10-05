@@ -21,3 +21,24 @@ Purchasing a seat requires a SmartContract transaction. These transactions canno
 ## Icons
 If you buy a seat and end your message with an IPFS CID that resolves to an image, then that image will be displayed as the icon for your seat. Example: `This is how you add an icon to your seat./ipfs://QmQqzMTavQgT4f4T5v6PWBp7XNKtoPmC9jvn12WPT3gkSE`. The text "/ipfs://" and everything after it will be excluded from the displayed text.
 You can use the Preview in the transaction window to confirm that your icon is working before you commit to any transaction.
+
+## Run the frontend
+The frontend is very simple. If your version numbers don't match, it might not be a problem. Listed here for completeness.
+
+### Node / NPM
+- Node version: v22.14.0
+- NPM version: v10.9.2
+1. Clone this repository
+1. Open terminal to /frontend
+1. `npm install`
+1. `npm start`
+1. Frontend is running at http://localhost:3000
+
+### Docker
+- Docker version: v27.5.1
+1. Clone this repository
+1. Open terminal to /frontend/docker
+1. `docker compose build`
+1. `docker compose up -d`
+1. Frontend is running at http://localhost:8080
+
